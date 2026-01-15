@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Trading Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #0F0F0F;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .dashboard-header {
+            background: #1a1a1a;
+            padding: 20px 30px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .dashboard-header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 20px;
+            padding: 20px;
+            height: calc(100vh - 84px);
+        }
+
+        .widget-container {
+            background: #1a1a1a;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            position: relative;
+        }
+
+        .tradingview-widget-container {
+            height: 100%;
+            width: 100%;
+        }
+
+        .tradingview-widget-container__widget {
+            height: calc(100% - 32px);
+            width: 100%;
+        }
+
+        .tradingview-widget-copyright {
+            font-size: 11px;
+            text-align: center;
+            padding: 8px;
+            background: #0F0F0F;
+        }
+
+        .tradingview-widget-copyright a {
+            color: #2962FF;
+            text-decoration: none;
+        }
+
+        .tradingview-widget-copyright .trademark {
+            color: #787B86;
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                padding: 15px 20px;
+            }
+
+            .dashboard-header h1 {
+                font-size: 20px;
+            }
+
+            .dashboard-grid {
+                gap: 15px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-header">
+        <h1>Trading Dashboard</h1>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Widget 1: XAUUSD -->
+        <div class="widget-container">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget" id="widget1"></div>
+                <div class="tradingview-widget-copyright">
+                    <a href="https://www.tradingview.com/symbols/XAUUSD/?exchange=OANDA" rel="noopener nofollow" target="_blank">
+                        <span class="blue-text">XAUUSD chart</span>
+                    </a>
+                    <span class="trademark"> by TradingView</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Widget 2: EURUSD -->
+        <div class="widget-container">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget" id="widget2"></div>
+                <div class="tradingview-widget-copyright">
+                    <a href="https://www.tradingview.com/symbols/EURUSD/?exchange=FX" rel="noopener nofollow" target="_blank">
+                        <span class="blue-text">EURUSD chart</span>
+                    </a>
+                    <span class="trademark"> by TradingView</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Widget 3: BTCUSD -->
+        <div class="widget-container">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget" id="widget3"></div>
+                <div class="tradingview-widget-copyright">
+                    <a href="https://www.tradingview.com/symbols/BTCUSD/" rel="noopener nofollow" target="_blank">
+                        <span class="blue-text">BTCUSD chart</span>
+                    </a>
+                    <span class="trademark"> by TradingView</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Widget 4: SPX -->
+        <div class="widget-container">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget" id="widget4"></div>
+                <div class="tradingview-widget-copyright">
+                    <a href="https://www.tradingview.com/symbols/SPX/" rel="noopener nofollow" target="_blank">
+                        <span class="blue-text">SPX chart</span>
+                    </a>
+                    <span class="trademark"> by TradingView</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+    <script type="text/javascript">
+        const widgetConfig = {
+            autosize: true,
+            allow_symbol_change: true,
+            calendar: false,
+            details: false,
+            hide_side_toolbar: true,
+            hide_top_toolbar: false,
+            hide_legend: false,
+            hide_volume: true,
+            hotlist: false,
+            interval: "30",
+            locale: "en",
+            save_image: true,
+            style: "1",
+            theme: "dark",
+            timezone: "America/Mexico_City",
+            backgroundColor: "#0F0F0F",
+            gridColor: "rgba(242, 242, 242, 0.06)",
+            watchlist: [],
+            withdateranges: false,
+            compareSymbols: [],
+            studies: ["STD;Bollinger_Bands"]
+        };
+
+        // Widget 1: XAUUSD
+        new TradingView.widget({
+            ...widgetConfig,
+            symbol: "OANDA:XAUUSD",
+            container_id: "widget1"
+        });
+
+        // Widget 2: EURUSD
+        new TradingView.widget({
+            ...widgetConfig,
+            symbol: "FX:EURUSD",
+            container_id: "widget2"
+        });
+
+        // Widget 3: BTCUSD
+        new TradingView.widget({
+            ...widgetConfig,
+            symbol: "BINANCE:BTCUSDT",
+            container_id: "widget3"
+        });
+
+        // Widget 4: SPX
+        new TradingView.widget({
+            ...widgetConfig,
+            symbol: "SP:SPX",
+            container_id: "widget4"
+        });
+    </script>
+</body>
+</html>
